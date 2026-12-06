@@ -20,7 +20,7 @@ import React.Basic (JSX, element)
 import React.Basic.DOM as R
 import React.Basic.DOM.Client (createRoot, renderRoot)
 import React.Basic.DOM.Events (targetValue)
-import React.Basic.Events (handler, handler_)
+import React.Basic.Events (handler)
 import React.Basic.Hooks as React
 import React.Basic.Hooks (keyed)
 import React.Basic.Hooks.Internal (unsafeRenderEffect)
@@ -149,7 +149,7 @@ sidebar = component "Sidebar" \props -> React.do
       [ expName ] | isPrimaryExport label expName ->
         button
           { style: S.exportButton isSelected
-          , onClick: handler_ (props.onSelect s.moduleName expName)
+          , onClick: \_ -> props.onSelect s.moduleName expName
           }
           (text label)
       _ ->
@@ -162,7 +162,7 @@ sidebar = component "Sidebar" \props -> React.do
     let isSelected = props.selected.moduleName == Just modName && props.selected.exportName == Just expName
     button
       { style: S.exportButton isSelected
-      , onClick: handler_ (props.onSelect modName expName)
+      , onClick: \_ -> props.onSelect modName expName
       }
       (text expName)
 
@@ -220,12 +220,12 @@ mainPanel = component "MainPanel" \props -> React.do
                 , div { style: S.toolbarButtons }
                     [ button
                         { style: S.layoutToggle
-                        , onClick: handler_ (setStageDark (not stageDark))
+                        , onClick: \_ -> setStageDark (not stageDark)
                         }
                         (text stageLabel)
                     , button
                         { style: S.layoutToggle
-                        , onClick: handler_ (setLayoutRight (not layoutRight))
+                        , onClick: \_ -> setLayoutRight (not layoutRight)
                         }
                         (text toggleLabel)
                     ]
